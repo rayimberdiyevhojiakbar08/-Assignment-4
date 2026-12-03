@@ -16,15 +16,11 @@ def sell(stock, snack, amount):
 def handle_line(stock, line):
     if line.count(":") != 1:
         raise ValueError("use the format 'snack: amount'")
-    
     parts = line.split(":")
     snack = parts[0].strip().lower()
     amount = read_amount(parts[1])
-
     sell(stock, snack, amount)
-
     return snack, amount
-
 
 stock = {"popcorn": 6, "juice": 9, "nachos": 5, "candy": 8}
 sold = {}
@@ -36,7 +32,6 @@ while True:
 
     if line.strip().lower() == "done":
         break
-
     try:
         sale_record = handle_line(stock, line)
         snack, amount = sale_record
@@ -45,19 +40,15 @@ while True:
             sold[snack] = sold[snack] + amount
         else:
             sold[snack] = amount
-
+            
         accepted = accepted + 1
-
         print(f"{line} -> sold")
-
     except ValueError as error:
         rejected = rejected + 1
         print(f"{line} -> {error}")
-
     except KeyError as error:
         rejected = rejected + 1
         print(f"{line} -> unknown snack {error}")
-
 
 print(f"Accepted sales: {accepted}")
 print(f"Rejected sales: {rejected}")
@@ -71,14 +62,12 @@ else:
 
     best_seller = ""
     best_amount = 0
-
     for snack, amount in sold.items():
         if amount > best_amount:
             best_amount = amount
             best_seller = snack
 
     print(f"Best seller: {best_seller} ({best_amount} portions)")
-
 
 out_of_stock = []
 for snack, amount in stock.items():
